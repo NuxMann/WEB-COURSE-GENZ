@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web:
+    image: nuxxman/uas-fahry-web:1.0.1
+    container_name: uas_web
+    ports:
+      - '8080:80'
+    depends_on:
+      - mysql
+    networks:
+      - uasnet
+
+  mysql:
+    image: mysql:8.0
+    container_name: uas_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: web_course
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - uasnet
+
+networks:
+  uasnet:
+
+volumes:
+  mysql_data:
